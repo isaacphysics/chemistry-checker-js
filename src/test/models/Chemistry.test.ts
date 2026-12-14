@@ -814,6 +814,20 @@ describe("testCheck Statement", () => {
             expect(unbalancedCheck.chargeCount).toEqual({"numerator": 3, "denominator": 2});
         }
     );
+    it("Returns truthy CheckerResponse with matching permutations inside a statement with allowPermutations",
+        () => {
+            // Arrange
+            const target: ChemAST = augment(parseChemistryExpression("3 Ag2S + 2 Al + 6 H2O -> 6 Ag + 2 Al(OH)3 + 3 H2S")[0]);
+            const test: ChemAST = augment(parseChemistryExpression("2 Al + 3 SAg2 + 6 H2O -> 6 Ag + 2 (OH)3Al + 3 H2S")[0]);
+
+            // Act
+            const response = check(test, target, { allowPermutations: true });
+
+            // Assert
+            expect(response.isEqual).toBeTruthy();
+            expect(response.isBalanced).toBeTruthy();
+        }
+    );
 });
 
 describe("Check", () => {
