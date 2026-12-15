@@ -398,8 +398,9 @@ function checkNodesEqual(test: ASTNode, target: ASTNode, response: CheckerRespon
                 const testResponse = linearComparison(test.elements, test.elements, permutationResponse, checkNodesEqual);
                 const targetResponse = linearComparison(target.elements, target.elements, permutationResponse, checkNodesEqual);
 
-                response.isEqual = response.isEqual && isEqual(testResponse.atomCount, targetResponse.atomCount) && isEqual(testResponse.termAtomCount, targetResponse.termAtomCount);
-                return response
+                testResponse.checkingPermutations = false;
+                testResponse.isEqual = response.isEqual && isEqual(testResponse.atomCount, targetResponse.atomCount) && isEqual(testResponse.termAtomCount, targetResponse.termAtomCount);
+                return testResponse;
             } 
             
             // Check all permutations of the compound until we get a match
